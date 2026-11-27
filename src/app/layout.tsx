@@ -1,33 +1,47 @@
-﻿import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import type { Metadata } from "next";
+import { Instrument_Serif, Plus_Jakarta_Sans, Syne } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const syne = Syne({
+  variable: "--font-syne",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+});
+
+const serif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["400"],
   style: ["normal", "italic"],
   display: "swap",
 });
-const sans = Manrope({
-  variable: "--font-manrope",
+
+const sans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
+
 export const metadata: Metadata = {
-  title: "OG’s Luke Studio — Brand & Design System",
+  title: "OG’S LUXE STUDIOS — Architectural Creative & Rental Stages",
   description:
-    "The visual foundation of OG’s Luke Studio. An editorial identity in forest, gold, and ivory.",
-  icons: { icon: "/brand/mark.svg" },
+    "Six precision-engineered camera-ready architectural stages with pre-rigged Profoto and Aputure cinema lighting.",
 };
-export default function RootLayout({ children }: LayoutProps<"/">) {
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${serif.variable} ${sans.variable}`}
+      className={`${syne.variable} ${serif.variable} ${sans.variable}`}
     >
       <head>
         <script>{themeScript}</script>

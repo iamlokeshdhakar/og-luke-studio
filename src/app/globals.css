@@ -93,10 +93,12 @@
   color-scheme: dark;
 }
 @theme inline {
-  --font-sans: var(--font-manrope), Arial, sans-serif;
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-heading: var(--font-cormorant), Georgia, serif;
-  --font-mono: "Courier New", monospace;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-heading: var(--font-syne), sans-serif;
+  --font-display: var(--font-syne), sans-serif;
+  --font-syne: var(--font-syne), sans-serif;
+  --font-mono: var(--font-sans), monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -265,6 +267,62 @@
   }
   .token-cell {
     @apply min-w-0 flex flex-col gap-3 border border-border bg-card p-5;
+  }
+
+  /* Marquee ticker animations */
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee-reverse {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+  .animate-marquee-reverse {
+    display: flex;
+    width: max-content;
+    animation: marquee-reverse 38s linear infinite;
+  }
+  .animate-marquee-reverse:hover {
+    animation-play-state: paused;
+  }
+
+  /* Floating animation */
+  @keyframes floatSlow {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  .animate-float {
+    animation: floatSlow 5s ease-in-out infinite;
+  }
+
+  /* Glassmorphism */
+  .glass-pill {
+    background: color-mix(in srgb, var(--card) 85%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
   }
 }
 @media (prefers-reduced-motion: reduce) {
